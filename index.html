@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mi Librería - Tu tienda de libros online y física en Madrid">
+
+
+    <title>Mi Librería - Inicio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Crimson Text', 'serif'],
+                    },
+                    colors: {
+                        primary: '#1a202c', // Example dark color
+                        accent: '#ed8936',  // Example accent color
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS (remains for specific non-Tailwind needs if any, mainly ensuring basic reset is not fighting Tailwind) -->
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+    <!-- Commenting out styles.css to ensure we validly use Tailwind. Use styles.css only for custom components if needed later. -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header
+        class="bg-blue-600 p-4 md:p-5 flex flex-col md:flex-row justify-between md:justify-center items-center shadow-md">
+        <!-- Mobile: Text only. Tablet/Desktop: Logo + Text -->
+        <div class="logo flex items-center gap-3 bg-white px-4 py-2 rounded-lg shadow-sm">
+            <!-- Logo image hidden on mobile, visible on md+ -->
+            <img src="./img/ChatGPT Image 6 nov 2025, 18_17_25.png" alt="Logo Libros Online"
+                class="hidden md:block w-10 h-10 object-contain">
+
+            <div class="flex flex-col">
+                <!-- Main title always visible, customized per breakpoint if needed -->
+                <h1 class="text-xl md:text-2xl font-serif font-black text-gray-800 tracking-wider">BOOKSTORE</h1>
+                <span class="text-xs font-bold text-gray-600 leading-tight">LIBROS<br>Online</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="bg-blue-600 p-4 border-t border-blue-400 relative">
+        <div class="container mx-auto flex flex-wrap items-center justify-between">
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-toggle" class="menu-toggle md:hidden text-white text-2xl focus:outline-none"
+                aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Search Form -->
+            <!-- Mobile: Width 100% order-last (below menu if opened? or just below header). 
+                 Tablet: Width 100% (below menu). 
+                 Desktop: Width auto, Order 1 (Left). -->
+            <form
+                class="search-form w-full md:w-full lg:w-auto lg:flex-1 lg:max-w-xs mt-4 md:mt-4 lg:mt-0 order-3 md:order-3 lg:order-1"
+                action="#" method="get">
+                <div class="relative">
+                    <input type="search" name="buscar" placeholder="Buscador" aria-label="Buscar productos"
+                        class="w-full px-4 py-2 rounded-full border-none focus:ring-2 focus:ring-blue-300 shadow-sm text-sm text-gray-700">
+                </div>
+            </form>
+
+            <!-- Nav Links -->
+            <!-- Mobile: Hidden by default (toggled via JS). Flex col.
+                 Tablet: Visible? No, Table says "Buscador bajo el menú" implies menu is above.
+                 Desktop: Horizontal. Right aligned. -->
+            <ul id="nav-menu"
+                class="nav-menu hidden md:flex flex-col md:flex-row gap-4 w-full md:w-auto md:justify-center lg:justify-end items-center mt-4 md:mt-0 order-2 md:order-1 lg:order-2 lg:ml-auto">
+                <li><a href="index.html" class="text-white hover:text-blue-200 font-medium transition-colors">Tu
+                        librería</a></li>
+                <li><a href="tienda.html" class="text-white hover:text-blue-200 font-medium transition-colors">Compra
+                        On-Line</a></li>
+                <li><a href="#contacto"
+                        class="text-white hover:text-blue-200 font-medium transition-colors">Contacto</a></li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <!-- ========================================
+         CONTENIDO PRINCIPAL (MAIN)
+         ======================================== -->
+    <main class="container mx-auto px-4 py-8 min-h-[calc(100vh-200px)]">
+        <!-- Bienvenida -->
+        <section class="welcome-section grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-16">
+            <div class="welcome-text order-1 md:order-1">
+                <h2 class="text-3xl md:text-4xl font-serif font-black text-gray-800 mb-6 uppercase">WELCOME TO OUR
+                    BOOKSTORE</h2>
+                <p class="text-gray-600 leading-relaxed text-sm md:text-base">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas egestas lectus sit
+                    amet metus accumsan, ut lobortis neque aliquet. Orci varius natoque penatibus et
+                    magnis dis parturient montes, nascetur ridiculus mus. Morbi in tristique nunc. Sed
+                    varius, nunc id ultricies varius, nunc nunc ultricies nunc, nec ultricies nunc nunc
+                    id nunc. Sed varius, nunc id ultricies varius, nunc nunc ultricies nunc.
+                </p>
+            </div>
+            <div class="welcome-image order-2 md:order-2">
+                <img src="library.png" alt="Interior de nuestra librería moderna"
+                    class="w-full h-auto rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+            </div>
+        </section>
+
+        <!-- Libros destacados -->
+        <section class="books-section mb-16">
+            <h2
+                class="text-3xl font-serif font-black text-gray-800 mb-8 border-b-2 border-orange-200 inline-block pb-2">
+                BOOKSTORE</h2>
+
+            <!-- Grid: 1 col mobile, 2 cols tablet (md), 4 cols desktop (lg) -->
+            <div class="books-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <article
+                    class="book-card bg-white p-5 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                    <img src="./img/geronimo.jpg" alt="Geronimo Stilton - Regreso al Reino de la Fantasía"
+                        class="w-full h-64 object-cover rounded-md mb-4">
+                    <h3 class="font-sans font-bold text-gray-800 mb-2">Título: Geronimo Stilton</h3>
+                    <p class="text-gray-600 font-medium self-end mt-auto">Precio: 20$</p>
+                </article>
+
+
+                <article
+                    class="book-card bg-white p-5 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                    <img src="./img/HARRY.jpg" alt="Harry Potter y la piedra filosofal"
+                        class="w-full h-64 object-cover rounded-md mb-4">
+                    <h3 class="font-sans font-bold text-gray-800 mb-2">Título: Harry Potter</h3>
+                    <p class="text-gray-600 font-medium self-end mt-auto">Precio: 35$</p>
+                </article>
+
+
+                <article
+                    class="book-card bg-white p-5 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                    <img src="./img/futbolisimos.jpg" alt="Los Futbolísimos"
+                        class="w-full h-64 object-cover rounded-md mb-4">
+                    <h3 class="font-sans font-bold text-gray-800 mb-2">Título: Los Futbolísimos</h3>
+                    <p class="text-gray-600 font-medium self-end mt-auto">Precio: 19,99$</p>
+                </article>
+
+
+                <article
+                    class="book-card bg-white p-5 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                    <img src="./img/anillos.jpg" alt="El señor de los anillos"
+                        class="w-full h-64 object-cover rounded-md mb-4">
+                    <h3 class="font-sans font-bold text-gray-800 mb-2">Título: El señor de los anillos</h3>
+                    <p class="text-gray-600 font-medium self-end mt-auto">Precio: 44,99$</p>
+                </article>
+
+
+                <article
+                    class="book-card bg-white p-5 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                    <img src="./img/greg.jpg" alt="Diario de Greg - Un pringao total"
+                        class="w-full h-64 object-cover rounded-md mb-4">
+                    <h3 class="font-sans font-bold text-gray-800 mb-2">Título: Diario de Greg</h3>
+                    <p class="text-gray-600 font-medium self-end mt-auto">Precio: 15,99$</p>
+                </article>
+
+
+                <article
+                    class="book-card bg-white p-5 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                    <img src="book7.png" alt="Los Juegos del Hambre" class="w-full h-64 object-cover rounded-md mb-4">
+                    <h3 class="font-sans font-bold text-gray-800 mb-2">Título: Los Juegos del Hambre</h3>
+                    <p class="text-gray-600 font-medium self-end mt-auto">Precio: 32$</p>
+                </article>
+
+
+                <article
+                    class="book-card bg-white p-5 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                    <img src="book8.png" alt="El corredor del laberinto"
+                        class="w-full h-64 object-cover rounded-md mb-4">
+                    <h3 class="font-sans font-bold text-gray-800 mb-2">Título: El Corredor del Laberinto</h3>
+                    <p class="text-gray-600 font-medium self-end mt-auto">Precio: 29,99$</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Buscador de tiendas -->
+        <section class="store-finder mb-10">
+            <h2 class="text-3xl font-serif font-black text-gray-800 mb-8 uppercase">STORE FINDER</h2>
+
+
+            <div class="store-search mb-8">
+                <input type="search" placeholder="buscador" aria-label="Buscar tienda"
+                    class="w-full max-w-2xl px-5 py-3 border border-gray-300 rounded-full bg-blue-50 focus:ring-2 focus:ring-blue-400 focus:outline-none placeholder-gray-400 text-gray-700">
+            </div>
+
+
+            <div class="store-content grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <div class="store-list flex flex-col gap-4">
+                    <button
+                        class="store-item bg-blue-100 hover:bg-blue-200 text-gray-800 font-medium py-4 px-6 rounded-lg text-left transition-colors duration-200 shadow-sm flex items-center gap-3">
+                        <i class="fas fa-map-marker-alt text-blue-500"></i> Calle doctor lacascer num 67
+                    </button>
+                    <button
+                        class="store-item bg-blue-100 hover:bg-blue-200 text-gray-800 font-medium py-4 px-6 rounded-lg text-left transition-colors duration-200 shadow-sm flex items-center gap-3">
+                        <i class="fas fa-map-marker-alt text-blue-500"></i> Calle ancha num 90
+                    </button>
+                    <button
+                        class="store-item bg-blue-100 hover:bg-blue-200 text-gray-800 font-medium py-4 px-6 rounded-lg text-left transition-colors duration-200 shadow-sm flex items-center gap-3">
+                        <i class="fas fa-map-marker-alt text-blue-500"></i> Calle triste figura 23
+                    </button>
+                </div>
+
+
+                <div class="store-map">
+                    <img src="map.png" alt="Mapa de Madrid con ubicaciones de nuestras tiendas"
+                        class="w-full h-auto rounded-lg shadow-md border border-gray-200">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 text-white py-8 px-4 md:px-10 mt-auto">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+
+            <!-- Column 1: Links -->
+            <div class="footer-links flex flex-col gap-3">
+                <a href="#copyright" class="hover:text-blue-300 transition-colors text-sm font-sans">COPYRIGHT
+                    ADRIAN</a>
+                <a href="#politicas" class="hover:text-blue-300 transition-colors text-sm font-sans">POLÍTICAS DE
+                    DATOS</a>
+                <a href="#cookies" class="hover:text-blue-300 transition-colors text-sm font-sans">COOKIES</a>
+            </div>
+
+            <!-- Column 2: Copyright (Empty in original but structure kept) -->
+            <div class="footer-copyright flex items-center justify-center">
+                <!-- Espacio reservado -->
+                <span class="text-xs text-blue-200">© 2026 Mi Librería</span>
+            </div>
+
+            <!-- Column 3: Social -->
+            <div class="footer-social flex justify-center md:justify-end gap-6">
+                <a href="#instagram" aria-label="Instagram" class="text-2xl hover:text-blue-300 transition-colors"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="#twitter" aria-label="Twitter/X" class="text-2xl hover:text-blue-300 transition-colors"><i
+                        class="fab fa-x-twitter"></i></a>
+                <a href="#tiktok" aria-label="TikTok" class="text-2xl hover:text-blue-300 transition-colors"><i
+                        class="fab fa-tiktok"></i></a>
+            </div>
+
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

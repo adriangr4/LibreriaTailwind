@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mi Librería - Tienda online de libros, juguetes y merchandising">
+
+
+    <title>Mi Librería - Tienda Online</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Crimson Text', 'serif'],
+                    },
+                    colors: {
+                        primary: '#1a202c',
+                        accent: '#ed8936',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="shop-page">
+    <!-- Header -->
+    <header
+        class="bg-blue-600 p-4 md:p-5 flex flex-col md:flex-row justify-between md:justify-center items-center shadow-md">
+        <!-- Mobile: Text only. Tablet/Desktop: Logo + Text -->
+        <div class="logo flex items-center gap-3 bg-white px-4 py-2 rounded-lg shadow-sm">
+            <!-- Logo image hidden on mobile, visible on md+ -->
+            <img src="./img/ChatGPT Image 6 nov 2025, 18_17_25.png" alt="Logo Libros Online"
+                class="hidden md:block w-10 h-10 object-contain">
+
+            <div class="flex flex-col">
+                <!-- Main title always visible, customized per breakpoint if needed -->
+                <h1 class="text-xl md:text-2xl font-serif font-black text-gray-800 tracking-wider">BOOKSTORE</h1>
+                <span class="text-xs font-bold text-gray-600 leading-tight">LIBROS<br>Online</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="bg-blue-600 p-4 border-t border-blue-400 relative">
+        <div class="container mx-auto flex flex-wrap items-center justify-between">
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-toggle" class="menu-toggle md:hidden text-white text-2xl focus:outline-none"
+                aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Search Form -->
+            <form
+                class="search-form w-full md:w-full lg:w-auto lg:flex-1 lg:max-w-xs mt-4 md:mt-4 lg:mt-0 order-3 md:order-3 lg:order-1"
+                action="#" method="get">
+                <div class="relative">
+                    <input type="search" name="buscar" placeholder="Buscador" aria-label="Buscar productos"
+                        class="w-full px-4 py-2 rounded-full border-none focus:ring-2 focus:ring-blue-300 shadow-sm text-sm text-gray-700">
+                </div>
+            </form>
+
+            <!-- Nav Links -->
+            <ul id="nav-menu"
+                class="nav-menu hidden md:flex flex-col md:flex-row gap-4 w-full md:w-auto md:justify-center lg:justify-end items-center mt-4 md:mt-0 order-2 md:order-1 lg:order-2 lg:ml-auto">
+                <li><a href="index.html" class="text-white hover:text-blue-200 font-medium transition-colors">Tu
+                        librería</a></li>
+                <li><a href="tienda.html" class="text-white hover:text-blue-200 font-medium transition-colors">Compra
+                        On-Line</a></li>
+                <li><a href="#contacto"
+                        class="text-white hover:text-blue-200 font-medium transition-colors">Contacto</a></li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="shop-layout container mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8 min-h-[calc(100vh-200px)]">
+        <!-- Categorías -->
+        <aside class="w-full lg:w-1/4 bg-white p-6 rounded-lg shadow-md h-fit">
+            <h2 class="text-2xl font-serif font-black text-gray-800 mb-6 border-b pb-2">CATEGORIES</h2>
+            <ul class="category-list space-y-3">
+                <li>
+                    <label class="flex items-center gap-3 cursor-pointer hover:text-blue-600 transition-colors">
+                        <input type="checkbox" name="categoria" value="juguetes"
+                            class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
+                        <span class="text-gray-700 font-medium">Juguetes</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="flex items-center gap-3 cursor-pointer hover:text-blue-600 transition-colors">
+                        <input type="checkbox" name="categoria" value="libros"
+                            class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
+                        <span class="text-gray-700 font-medium">Libros</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="flex items-center gap-3 cursor-pointer hover:text-blue-600 transition-colors">
+                        <input type="checkbox" name="categoria" value="todo"
+                            class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
+                        <span class="text-gray-700 font-medium">Todo</span>
+                    </label>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Productos -->
+        <!-- Logic from table in task.md:
+             Mobile: 1 column
+             Tablet: 2-3 columns
+             Desktop: 4 columns?
+             Table says: "Tarjetas: 1 columna (mobile), 2-3 columnas (tablet), 4 columnas (desktop)"
+             But layout says "Rejilla de Productos (75% ancho)". 
+             If width is 75%, 4 columns might be tight, but let's stick to 3 or 4. 
+             Code shows `grid-template-columns: repeat(3, 1fr)` in styles.css for desktop.
+             Let's use 3 cols for desktop to be safe and visually pleasing, or 4 if requested strictly.
+             Task checklist says "Product Grid: Cards with Name, Image, Price/Button".
+             Adaptation doc says "Tarjetas... Desktop: 4 columnas".
+             Okay, I will try grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4.
+        -->
+        <section class="products-section w-full lg:w-3/4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <article
+                class="product-card bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col">
+                <div class="product-name p-4 border-b border-gray-100 bg-gray-50 text-center">
+                    <h3 class="font-bold text-gray-800 text-sm uppercase tracking-wide">Taza One Piece</h3>
+                </div>
+                <div class="product-image p-6 flex justify-center items-center bg-white flex-grow">
+                    <img src="./img/tazaOnepiece.jpeg" alt="Taza de cerámica One Piece con logo pirata"
+                        class="max-h-40 w-full object-contain hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="product-info p-4 flex flex-col gap-3 mt-auto bg-gray-50 border-t border-gray-100">
+                    <p class="product-price font-bold text-lg text-gray-900 text-center">Price: 14,99$</p>
+                    <button
+                        class="add-to-cart w-full bg-green-100 hover:bg-green-200 text-green-800 font-bold py-2 px-4 rounded text-xs tracking-wider transition-colors uppercase">ADD
+                        TO CART</button>
+                </div>
+            </article>
+
+
+            <article
+                class="product-card bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col">
+                <div class="product-name p-4 border-b border-gray-100 bg-gray-50 text-center">
+                    <h3 class="font-bold text-gray-800 text-sm uppercase tracking-wide">Mochila de ruedas</h3>
+                </div>
+                <div class="product-image p-6 flex justify-center items-center bg-white flex-grow">
+                    <img src="./img/mochilaDeRuedad.avif" alt="Mochila escolar morada y blanca con ruedas"
+                        class="max-h-40 w-full object-contain hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="product-info p-4 flex flex-col gap-3 mt-auto bg-gray-50 border-t border-gray-100">
+                    <p class="product-price font-bold text-lg text-gray-900 text-center">Price: 34,99$</p>
+                    <button
+                        class="add-to-cart w-full bg-green-100 hover:bg-green-200 text-green-800 font-bold py-2 px-4 rounded text-xs tracking-wider transition-colors uppercase">ADD
+                        TO CART</button>
+                </div>
+            </article>
+
+
+            <article
+                class="product-card bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col">
+                <div class="product-name p-4 border-b border-gray-100 bg-gray-50 text-center">
+                    <h3 class="font-bold text-gray-800 text-sm uppercase tracking-wide">Tablero Gormiti</h3>
+                </div>
+                <div class="product-image p-6 flex justify-center items-center bg-white flex-grow">
+                    <img src="./img/tableroGormiti.jpg" alt="Juego de mesa Gormiti The Elemental War"
+                        class="max-h-40 w-full object-contain hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="product-info p-4 flex flex-col gap-3 mt-auto bg-gray-50 border-t border-gray-100">
+                    <p class="product-price font-bold text-lg text-gray-900 text-center">Price: 23,99$</p>
+                    <button
+                        class="add-to-cart w-full bg-green-100 hover:bg-green-200 text-green-800 font-bold py-2 px-4 rounded text-xs tracking-wider transition-colors uppercase">ADD
+                        TO CART</button>
+                </div>
+            </article>
+
+
+            <article
+                class="product-card bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col">
+                <div class="product-name p-4 border-b border-gray-100 bg-gray-50 text-center">
+                    <h3 class="font-bold text-gray-800 text-sm uppercase tracking-wide">Hot wheels</h3>
+                </div>
+                <div class="product-image p-6 flex justify-center items-center bg-white flex-grow">
+                    <img src="./img/hotwheels.jpg" alt="Set de coches Hot Wheels Super Speed Race Team"
+                        class="max-h-40 w-full object-contain hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="product-info p-4 flex flex-col gap-3 mt-auto bg-gray-50 border-t border-gray-100">
+                    <p class="product-price font-bold text-lg text-gray-900 text-center">Price: 7,99$</p>
+                    <button
+                        class="add-to-cart w-full bg-green-100 hover:bg-green-200 text-green-800 font-bold py-2 px-4 rounded text-xs tracking-wider transition-colors uppercase">ADD
+                        TO CART</button>
+                </div>
+            </article>
+
+
+            <article
+                class="product-card bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col">
+                <div class="product-name p-4 border-b border-gray-100 bg-gray-50 text-center">
+                    <h3 class="font-bold text-gray-800 text-sm uppercase tracking-wide">Coche Rayo Mcqueen</h3>
+                </div>
+                <div class="product-image p-6 flex justify-center items-center bg-white flex-grow">
+                    <img src="product5.png" alt="Coche de juguete Rayo McQueen de Cars"
+                        class="max-h-40 w-full object-contain hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="product-info p-4 flex flex-col gap-3 mt-auto bg-gray-50 border-t border-gray-100">
+                    <p class="product-price font-bold text-lg text-gray-900 text-center">Price: 29,99$</p>
+                    <button
+                        class="add-to-cart w-full bg-green-100 hover:bg-green-200 text-green-800 font-bold py-2 px-4 rounded text-xs tracking-wider transition-colors uppercase">ADD
+                        TO CART</button>
+                </div>
+            </article>
+
+
+            <article
+                class="product-card bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col">
+                <div class="product-name p-4 border-b border-gray-100 bg-gray-50 text-center">
+                    <h3 class="font-bold text-gray-800 text-sm uppercase tracking-wide">Cartas Pokemon</h3>
+                </div>
+                <div class="product-image p-6 flex justify-center items-center bg-white flex-grow">
+                    <img src="./img/cartasPokemon.jpg" alt="Set de cartas Pokémon Celestial Paradise Collection"
+                        class="max-h-40 w-full object-contain hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="product-info p-4 flex flex-col gap-3 mt-auto bg-gray-50 border-t border-gray-100">
+                    <p class="product-price font-bold text-lg text-gray-900 text-center">Price: 59,99$</p>
+                    <button
+                        class="add-to-cart w-full bg-green-100 hover:bg-green-200 text-green-800 font-bold py-2 px-4 rounded text-xs tracking-wider transition-colors uppercase">ADD
+                        TO CART</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 text-white py-8 px-4 md:px-10 mt-auto">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+
+            <!-- Column 1: Links -->
+            <div class="footer-links flex flex-col gap-3">
+                <a href="#copyright" class="hover:text-blue-300 transition-colors text-sm font-sans">COPYRIGHT
+                    ADRIAN</a>
+                <a href="#politicas" class="hover:text-blue-300 transition-colors text-sm font-sans">POLÍTICAS DE
+                    DATOS</a>
+                <a href="#cookies" class="hover:text-blue-300 transition-colors text-sm font-sans">COOKIES</a>
+            </div>
+
+            <!-- Column 2: Copyright (Empty in original but structure kept) -->
+            <div class="footer-copyright flex items-center justify-center">
+                <!-- Espacio reservado -->
+                <span class="text-xs text-blue-200">© 2026 Mi Librería</span>
+            </div>
+
+            <!-- Column 3: Social -->
+            <div class="footer-social flex justify-center md:justify-end gap-6">
+                <a href="#instagram" aria-label="Instagram" class="text-2xl hover:text-blue-300 transition-colors"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="#twitter" aria-label="Twitter/X" class="text-2xl hover:text-blue-300 transition-colors"><i
+                        class="fab fa-x-twitter"></i></a>
+                <a href="#tiktok" aria-label="TikTok" class="text-2xl hover:text-blue-300 transition-colors"><i
+                        class="fab fa-tiktok"></i></a>
+            </div>
+
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
